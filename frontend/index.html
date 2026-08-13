@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="gold">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แผนกวิชาอิเล็กทรอนิกส์ | วิทยาลัยเทคนิคกำแพงเพชร (KPTC Electronics)</title>
+  <meta name="description" content="ศูนย์กลางการเรียนรู้ระบบสมองกลฝังตัว หุ่นยนต์อุตสาหกรรม IoT และเทคโนโลยีอิเล็กทรอนิกส์ วิทยาลัยเทคนิคกำแพงเพชร">
+  
+  <!-- Google Fonts: Kanit, Outfit, JetBrains Mono, Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Kanit:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Pro CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Three.js CDN for 3D Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- Fullscreen 3D Background WebGL Canvas -->
+  <canvas id="bg3d"></canvas>
+  <div class="cyber-grid-overlay"></div>
+  <div class="gold-ambient-glow glow-top"></div>
+  <div class="gold-ambient-glow glow-bottom"></div>
+
+  <!-- Unified Sleek Header Bar -->
+  <header class="site-header">
+    <!-- Top System Banner -->
+    <div class="header-top-banner">
+      <div class="container banner-inner">
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span><strong>KPTC ELECTRONICS 2026</strong> • เปิดรับสมัครนักศึกษาใหม่ ปวช. / ปวส. / ป.ตรี</span>
+        </div>
+        <div class="banner-contact">
+          <span><i class="fas fa-phone-alt"></i> 055-711-042</span>
+          <span><i class="fas fa-envelope"></i> electronics@kptc.ac.th</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="main-navbar">
+      <div class="container navbar-inner">
+        <!-- Logo -->
+        <a href="#" class="brand-logo">
+          <div class="logo-icon-box">
+            <i class="fas fa-microchip"></i>
+          </div>
+          <div class="brand-text">
+            <span class="title-main">แผนกวิชาอิเล็กทรอนิกส์</span>
+            <span class="title-sub">วิทยาลัยเทคนิคกำแพงเพชร</span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#hero" class="nav-item active"><i class="fas fa-home"></i> หน้าแรก</a></li>
+          <li><a href="#highlights" class="nav-item"><i class="fas fa-star"></i> จุดเด่นแผนก</a></li>
+          <li><a href="#simulator" class="nav-item"><i class="fas fa-wave-square"></i> แล็บ 3D & PCB</a></li>
+          <li><a href="#curriculum" class="nav-item"><i class="fas fa-graduation-cap"></i> หลักสูตร</a></li>
+          <li><a href="#advisor" class="nav-item"><i class="fas fa-compass"></i> ค้นหาตัวตน</a></li>
+          <li><a href="#projects" class="nav-item"><i class="fas fa-trophy"></i> ผลงาน</a></li>
+          <li><a href="#contact" class="nav-item"><i class="fas fa-envelope"></i> ติดต่อ</a></li>
+        </ul>
+
+        <!-- Right Toolbar Actions -->
+        <div class="nav-actions">
+          <!-- Theme Picker Dropdown -->
+          <div class="theme-picker-container">
+            <button class="theme-select-btn" id="themePickerBtn" type="button">
+              <i class="fas fa-palette"></i>
+              <span id="currentThemeLabel">Solar Gold</span>
+              <i class="fas fa-chevron-down text-xs"></i>
+            </button>
+            <div class="theme-menu" id="themeMenu">
+              <div class="theme-option active" data-theme-id="gold">
+                <span class="swatch swatch-gold"></span> Solar Gold (ทองคำอัจฉริยะ)
+              </div>
+              <div class="theme-option" data-theme-id="cyber">
+                <span class="swatch swatch-cyber"></span> Cyber Neon (ฟ้า & ม่วง)
+              </div>
+              <div class="theme-option" data-theme-id="emerald">
+                <span class="swatch swatch-emerald"></span> Emerald Matrix (เขียวมรกต)
+              </div>
+              <div class="theme-option" data-theme-id="blue">
+                <span class="swatch swatch-blue"></span> Deep Laser (น้ำเงินเลเซอร์)
+              </div>
+              <div class="theme-option" data-theme-id="crimson">
+                <span class="swatch swatch-crimson"></span> Crimson Flame (แดงเพลิง)
+              </div>
+            </div>
+          </div>
+
+          <!-- Sound FX Toggle -->
+          <button class="icon-action-btn" id="audioToggleBtn" title="เปิด/ปิด เสียงเอฟเฟกต์">
+            <i class="fas fa-volume-up" id="audioIcon"></i>
+          </button>
+
+          <!-- CLI Console Trigger -->
+          <button class="icon-action-btn cli-btn" id="openTerminalBtn" title="เปิด Cyber Terminal CLI">
+            <i class="fas fa-terminal"></i>
+          </button>
+
+          <!-- Auth Buttons -->
+          <a href="http://localhost:8081/login.php" class="btn-outline-gold" style="margin-right: 8px;" id="frontendLoginBtn">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </a>
+          <a href="http://localhost:8081/logout.php" class="btn-outline-gold" style="margin-right: 10px; border-color: #ff2a6d; color: #ff2a6d; display: none;" id="frontendLogoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </a>
+          <a href="#contact" class="btn-primary-gold">
+            <i class="fas fa-paper-plane"></i> สมัครเรียน Online
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button class="mobile-toggle-btn" id="mobileToggleBtn" aria-label="Toggle Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-layout">
+      <!-- Left Content Column -->
+      <div class="hero-content-card">
+        <div class="hero-badge-tag">
+          <i class="fas fa-bolt"></i> สถาบันการอาชีวศึกษาภาคเหนือ 3 • วิทยาลัยเทคนิคกำแพงเพชร
+        </div>
+
+        <h1 class="hero-headline">
+          ก้าวสู่อนาคตวิศวกรรมดิจิทัล<br>
+          ด้วยพลัง <span class="gold-gradient-text">ELECTRONICS & IoT</span>
+        </h1>
+
+        <p class="hero-description">
+          เรียนรู้ระบบสมองกลฝังตัว (Embedded Systems) หุ่นยนต์อุตสาหกรรม (Robotics) ระบบควบคุมอัตโนมัติ (PLC & Automation) และการออกแบบ PCB วงจรชั้นสูง ปฏิบัติจริงกับเครื่องมือมาตรฐานสากล
+        </p>
+
+        <div class="hero-button-group">
+          <a href="#curriculum" class="btn-gold-lg">
+            <i class="fas fa-graduation-cap"></i> ดูหลักสูตรที่เปิดสอน <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#simulator" class="btn-outline-gold">
+            <i class="fas fa-flask"></i> ทดลองห้องแล็บ 3D Oscilloscope
+          </a>
+          <button class="btn-terminal-trigger" id="heroCliBtn">
+            <i class="fas fa-terminal"></i> Cyber CLI Console
+          </button>
+        </div>
+
+        <!-- Stat Counter Grid -->
+        <div class="hero-stats-grid">
+          <div class="stat-card-box">
+            <div class="stat-number-text" data-target="98.5" data-suffix="%">0%</div>
+            <div class="stat-label-text">อัตราการได้งานทำ</div>
+            <div class="stat-sub-text">มีงานรองรับ 100%</div>
+          </div>
+          <div class="stat-card-box">
+            <div class="stat-number-text" data-target="12" data-suffix="+">0+</div>
+            <div class="stat-label-text">ห้องปฏิบัติการชั้นนำ</div>
+            <div class="stat-sub-text">พร้อม Oscilloscope ครบ</div>
+          </div>
+          <div class="stat-card-box">
+            <div class="stat-number-text" data-target="24" data-suffix="+">0+</div>
+            <div class="stat-label-text">รางวัลนวัตกรรมระดับชาติ</div>
+            <div class="stat-sub-text">สิ่งประดิษฐ์และหุ่นยนต์</div>
+          </div>
+          <div class="stat-card-box">
+            <div class="stat-number-text" data-target="500" data-suffix="+">0+</div>
+            <div class="stat-label-text">นักศึกษาปัจจุบัน</div>
+            <div class="stat-sub-text">เครือข่ายรุ่นพี่กว้างขวาง</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 3D Visual Card -->
+      <div class="hero-visual-card">
+        <div class="interactive-chip-frame">
+          <div class="chip-frame-header">
+            <span class="chip-live-indicator"><i class="fas fa-circle"></i> LIVE MATRIX 3D</span>
+            <span class="chip-code">CHIP-ESP32-S3</span>
+          </div>
+
+          <div class="hero-3d-canvas-wrap">
+            <canvas id="heroCanvas3D"></canvas>
+            <div class="canvas-spec-overlay">
+              <span>FREQ: 240MHz</span>
+              <span>CORE: DUAL 32-BIT</span>
+            </div>
+          </div>
+
+          <div class="chip-frame-footer">
+            <div class="chip-meta">
+              <h4>ระบบสมองกลฝังตัว & AI Vision</h4>
+              <p>สัมผัสการเขียนโปรแกรมควบคุม Microcontroller & IoT Real-time</p>
+            </div>
+            <button class="rotate-btn" id="rotateChipBtn" title="หมุนชิป 3D">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware Tech Stack Marquee -->
+  <section class="marquee-bar">
+    <div class="marquee-title"><i class="fas fa-layer-group"></i> HARDWARE & TECH STACK:</div>
+    <div class="marquee-viewport">
+      <div class="marquee-content">
+        <span class="tech-pill"><i class="fab fa-raspberry-pi"></i> Raspberry Pi 5</span>
+        <span class="tech-pill"><i class="fas fa-microchip"></i> ESP32-S3 Wi-Fi/BT</span>
+        <span class="tech-pill"><i class="fas fa-bolt"></i> Siemens S7-1200 PLC</span>
+        <span class="tech-pill"><i class="fas fa-wave-square"></i> Rigol Oscilloscopes</span>
+        <span class="tech-pill"><i class="fas fa-robot"></i> Omron Automation</span>
+        <span class="tech-pill"><i class="fas fa-brain"></i> STM32 ARM Cortex</span>
+        <span class="tech-pill"><i class="fas fa-cubes"></i> Arduino Ecosystem</span>
+        <span class="tech-pill"><i class="fas fa-project-diagram"></i> Altium PCB Design</span>
+        <span class="tech-pill"><i class="fab fa-raspberry-pi"></i> Raspberry Pi 5</span>
+        <span class="tech-pill"><i class="fas fa-microchip"></i> ESP32-S3 Wi-Fi/BT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Department Highlights (Bento Grid) -->
+  <section class="section-padding" id="highlights">
+    <div class="container">
+      <div class="section-title-block">
+        <span class="section-badge"><i class="fas fa-star"></i> ADVANCED HIGHLIGHTS</span>
+        <h2>ทำไมต้องเรียน <span class="gold-gradient-text">อิเล็กทรอนิกส์ เทคนิคกำแพงเพชร</span></h2>
+        <p>เน้นการฝึกปฏิบัติจริง 80% เข้มข้นด้วยอุปกรณ์เทคโนโลยีมาตรฐานสากล</p>
+      </div>
+
+      <div class="bento-layout-grid">
+        <!-- Bento 1: High Tech Labs (Large) -->
+        <div class="bento-box bento-span-2">
+          <div class="bento-bg-img" style="background-image: url('assets/smart_pcb_lab.jpg');"></div>
+          <span class="bento-tag"><i class="fas fa-laptop-code"></i> Modern Labs</span>
+          <div class="bento-info">
+            <h3>ห้องปฏิบัติการมาตรฐานระดับอุตสาหกรรม 4.0</h3>
+            <p>เพียบพร้อมด้วยเครื่องมือวัด Oscilloscope ดิจิทัลครบทุกโต๊ะทดลอง, เครื่องลงอุปกรณ์ SMD, เครื่องพิมพ์ PCB และชุดฝึก PLC อุตสาหกรรม</p>
+            <div class="bento-chips">
+              <span>Oscilloscope 100MHz</span>
+              <span>SMD Station</span>
+              <span>Siemens PLC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 2: IoT Smart System -->
+        <div class="bento-box">
+          <span class="bento-tag tag-emerald"><i class="fas fa-wifi"></i> IoT & Cloud</span>
+          <div class="bento-info">
+            <h3>Internet of Things & Cloud</h3>
+            <p>เชี่ยวชาญการเขียนโค้ดเชื่อมต่อเซนเซอร์กับ Cloud API, MQTT, Dashboard เเละการควบคุมผ่านแอปมือถือ</p>
+          </div>
+        </div>
+
+        <!-- Bento 3: Robotics & AI -->
+        <div class="bento-box">
+          <span class="bento-tag tag-gold"><i class="fas fa-robot"></i> Robotics & AI</span>
+          <div class="bento-info">
+            <h3>หุ่นยนต์และระบบอัตโนมัติ</h3>
+            <p>การออกแบบโครงสร้างหุ่นยนต์ แขนกลอุตสาหกรรม มอเตอร์ไดรฟ์ และระบบกล้องวิเคราะห์ภาพ AI</p>
+          </div>
+        </div>
+
+        <!-- Bento 4: Industry Certification -->
+        <div class="bento-box">
+          <span class="bento-tag tag-purple"><i class="fas fa-certificate"></i> Standard Cert</span>
+          <div class="bento-info">
+            <h3>รับวุฒิบัตรมาตรฐานวิชาชีพ</h3>
+            <p>เตรียมความพร้อมสอบวัดระดับฝีมือแรงงานแห่งชาติ สาขาช่างอิเล็กทรอนิกส์เเละระบบควบคุม PLC</p>
+          </div>
+        </div>
+
+        <!-- Bento 5: High Salary Career (Large) -->
+        <div class="bento-box bento-span-2">
+          <div class="bento-bg-img" style="background-image: url('assets/robotics_ai_project.jpg');"></div>
+          <span class="bento-tag tag-crimson"><i class="fas fa-briefcase"></i> High Career Salary</span>
+          <div class="bento-info">
+            <h3>เส้นทางอาชีพและรายได้สูงในอนาคต</h3>
+            <p>วิศวกรระบบสมองกลฝังตัว, ช่างบำรุงรักษาหุ่นยนต์โรงงาน, นักพัฒนา IoT, ผู้ตรวจสอบวงจร PCB และผู้ประกอบการเทคโนโลยี</p>
+            <div class="bento-chips">
+              <span>เงินเดือนเริ่มต้น 18,000 - 35,000+ บาท</span>
+              <span>สหกิจศึกษาโรงงานชั้นนำ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive PCB & Oscilloscope Simulator -->
+  <section class="section-padding dark-section-bg" id="simulator">
+    <div class="container">
+      <div class="section-title-block">
+        <span class="section-badge"><i class="fas fa-flask"></i> INTERACTIVE VIRTUAL LAB</span>
+        <h2>มินิแล็บทดลอง <span class="gold-gradient-text">PCB & OSCILLOSCOPE SIMULATOR</span></h2>
+        <p>ทดลองปรับคลื่นสัญญาณความถี่อิเล็กทรอนิกส์และสำรวจการทำงานของอุปกรณ์ในแผนกวิชา</p>
+      </div>
+
+      <div class="simulator-layout">
+        <!-- Controls Panel Left -->
+        <div class="sim-panel-controls">
+          <h3 class="panel-heading"><i class="fas fa-sliders-h"></i> ปรับแต่งสัญญาณ (Signal Generator)</h3>
+
+          <div class="control-field">
+            <label for="simChipSelect">เลือกอุปกรณ์ชิป (Target Hardware):</label>
+            <select id="simChipSelect" class="form-select-gold">
+              <option value="esp32">ESP32-S3 System On Chip (IoT Node)</option>
+              <option value="stm32">STM32F4 ARM Cortex-M4 (High Speed)</option>
+              <option value="timer555">555 Precision Pulse Timer IC</option>
+              <option value="plc">Siemens S7-1200 Transistor Output</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label>รูปแบบรูปคลื่น (Waveform):</label>
+            <div class="wave-buttons-grid">
+              <button class="wave-option-btn active" data-wave="sine"><i class="fas fa-wave-square"></i> Sine</button>
+              <button class="wave-option-btn" data-wave="square"><i class="fas fa-grip-lines"></i> Square</button>
+              <button class="wave-option-btn" data-wave="triangle"><i class="fas fa-caret-up"></i> Triangle</button>
+              <button class="wave-option-btn" data-wave="pwm"><i class="fas fa-chart-bar"></i> PWM</button>
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label>ความถี่ (Frequency): <span id="freqValDisplay" class="gold-text">100 Hz</span></label>
+            <input type="range" id="freqSlider" min="10" max="500" value="100" class="gold-range-slider">
+          </div>
+
+          <div class="control-field">
+            <label>แรงดันไฟฟ้า (Voltage Amplitude): <span id="ampValDisplay" class="gold-text">3.3 V</span></label>
+            <input type="range" id="ampSlider" min="1" max="12" step="0.1" value="3.3" class="gold-range-slider">
+          </div>
+
+          <div class="spec-readout-card">
+            <div class="spec-line"><span>Logic High:</span><strong id="specVCC">3.3V DC</strong></div>
+            <div class="spec-line"><span>Sampling Rate:</span><strong id="specSample">1 MSa/s</strong></div>
+            <div class="spec-line"><span>Protocol:</span><strong id="specProto">I2C / SPI / UART</strong></div>
+          </div>
+        </div>
+
+        <!-- Scope Panel Right -->
+        <div class="sim-panel-scope">
+          <div class="scope-header-bar">
+            <div class="scope-title">
+              <i class="fas fa-tv gold-text"></i> RIGOL DIGITAL OSCILLOSCOPE 100MHz - CH1
+            </div>
+            <div class="scope-live-badge">
+              <span class="live-dot"></span> RUNNING
+            </div>
+          </div>
+
+          <div class="scope-viewport">
+            <canvas id="scopeCanvas"></canvas>
+            <div class="scope-grid-lines"></div>
+            <div class="scope-status-overlay">
+              <span id="readoutVpp">Vpp: 3.30V</span>
+              <span id="readoutFreq">Freq: 100.0 Hz</span>
+              <span id="readoutDuty">Duty: 50.0%</span>
+            </div>
+          </div>
+
+          <div class="scope-actions-row">
+            <button class="btn-scope-btn" id="freezeScopeBtn"><i class="fas fa-pause"></i> Freeze Wave</button>
+            <button class="btn-scope-btn" id="resetScopeBtn"><i class="fas fa-undo"></i> Auto Set</button>
+            <button class="btn-scope-btn gold-highlight" id="pulseAlertBtn"><i class="fas fa-bolt"></i> Send Pulse</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs & Curriculum -->
+  <section class="section-padding" id="curriculum">
+    <div class="container">
+      <div class="section-title-block">
+        <span class="section-badge"><i class="fas fa-graduation-cap"></i> ACADEMIC PROGRAMS</span>
+        <h2>หลักสูตรการศึกษาที่เปิดรับสมัคร <span class="gold-gradient-text">ปี 2026</span></h2>
+        <p>ครอบคลุม 3 ระดับชั้นการศึกษา เพื่อสร้างโอกาสความก้าวหน้าในสายอาชีพ</p>
+      </div>
+
+      <div class="curriculum-cards-container">
+        <!-- Course 1: ปวช. -->
+        <div class="course-card">
+          <div class="card-header-block header-voc">
+            <span class="level-badge">ระดับ ปวช. (3 ปี)</span>
+            <div class="course-icon"><i class="fas fa-microchip"></i></div>
+            <h3>สาขาวิชาอิเล็กทรอนิกส์</h3>
+            <p class="req-text"><i class="fas fa-user-graduate"></i> รับผู้สำเร็จการศึกษาชั้น ม.3</p>
+          </div>
+          <div class="card-body-block">
+            <p class="summary-text">
+              หลักสูตรปูพื้นฐานวิชาชีพช่างอิเล็กทรอนิกส์ เรียนรู้วงจรดิจิทัล การใช้อุปกรณ์วัดทางไฟฟ้า การบัดกรีประกอบวงจร PCB เครื่องรับวิทยุ-โทรทัศน์ และไมโครคอนโทรลเลอร์เบื้องต้น
+            </p>
+            <div class="skill-list">
+              <span><i class="fas fa-check-circle gold-text"></i> วงจรอิเล็กทรอนิกส์เบื้องต้น</span>
+              <span><i class="fas fa-check-circle gold-text"></i> บัดกรี & เดินสายวงจร</span>
+              <span><i class="fas fa-check-circle gold-text"></i> Arduino & C++ Basic</span>
+              <span><i class="fas fa-check-circle gold-text"></i> งานเครื่องเสียง & โทรทัศน์</span>
+            </div>
+            <a href="#contact" class="btn-course-action"><i class="fas fa-edit"></i> สมัครเรียน ปวช.</a>
+          </div>
+        </div>
+
+        <!-- Course 2: ปวส. -->
+        <div class="course-card featured-gold-card">
+          <div class="featured-banner">RECOMMENDED</div>
+          <div class="card-header-block header-hvoc">
+            <span class="level-badge">ระดับ ปวส. (2 ปี)</span>
+            <div class="course-icon"><i class="fas fa-robot"></i></div>
+            <h3>สาขาวิชาเทคโนโลยีอิเล็กทรอนิกส์</h3>
+            <p class="req-text"><i class="fas fa-user-graduate"></i> รับผู้จบ ปวช. อิเล็กทรอนิกส์/ไฟฟ้า หรือ ม.6</p>
+          </div>
+          <div class="card-body-block">
+            <p class="summary-text">
+              เน้นความเชี่ยวชาญเทคโนโลยีอุตสาหกรรม 4.0 ระบบควบคุมอัตโนมัติ PLC การโปรแกรม ESP32 IoT Cloud ระบบอิเล็กทรอนิกส์กำลัง และหุ่นยนต์แขนกลอุตสาหกรรม
+            </p>
+            <div class="skill-list">
+              <span><i class="fas fa-check-circle gold-text"></i> Siemens & Omron PLC</span>
+              <span><i class="fas fa-check-circle gold-text"></i> IoT Systems & Node-RED</span>
+              <span><i class="fas fa-check-circle gold-text"></i> Industrial Robotics</span>
+              <span><i class="fas fa-check-circle gold-text"></i> PCB Design & Altium</span>
+            </div>
+            <a href="#contact" class="btn-course-action gold-primary"><i class="fas fa-edit"></i> สมัครเรียน ปวส.</a>
+          </div>
+        </div>
+
+        <!-- Course 3: ปริญญาตรี -->
+        <div class="course-card">
+          <div class="card-header-block header-bachelor">
+            <span class="level-badge">ระดับ ปริญญาตรี (2 ปี)</span>
+            <div class="course-icon"><i class="fas fa-network-wired"></i></div>
+            <h3>เทคโนโลยีบัณฑิต (ทล.บ.)</h3>
+            <p class="req-text"><i class="fas fa-user-graduate"></i> รับผู้สำเร็จการศึกษาระดับ ปวส.</p>
+          </div>
+          <div class="card-body-block">
+            <p class="summary-text">
+              สาขาวิชาเทคโนโลยีอิเล็กทรอนิกส์ (ต่อเนื่อง) มุ่งเน้นการวิจัยและพัฒนานวัตกรรมอัจฉริยะ การบริหารจัดการโรงงานอุตสาหกรรม และการปฏิบัติงานจริงร่วมกับสถานประกอบการชั้นนำ
+            </p>
+            <div class="skill-list">
+              <span><i class="fas fa-check-circle gold-text"></i> Advanced Embedded AI</span>
+              <span><i class="fas fa-check-circle gold-text"></i> SCADA & Industry 4.0</span>
+              <span><i class="fas fa-check-circle gold-text"></i> สหกิจศึกษา (Co-op)</span>
+              <span><i class="fas fa-check-circle gold-text"></i> วิจัยนวัตกรรมเชิงพาณิชย์</span>
+            </div>
+            <a href="#contact" class="btn-course-action"><i class="fas fa-edit"></i> สมัครเรียน ป.ตรี</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Course Advisor Quiz -->
+  <section class="section-padding dark-section-bg" id="advisor">
+    <div class="container">
+      <div class="section-title-block">
+        <span class="section-badge"><i class="fas fa-compass"></i> SMART ADVISOR QUIZ</span>
+        <h2>ระบบวิเคราะห์ <span class="gold-gradient-text">ค้นหาหลักสูตรที่ใช่สำหรับคุณ</span></h2>
+        <p>ตอบคำถาม 3 ข้อสั้นๆ เพื่อให้ระบบคำนวณหลักสูตรเเละเส้นทางอาชีพที่เหมาะสมที่สุด</p>
+      </div>
+
+      <div class="quiz-container-box">
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-bar" id="quizProgressBar" style="width: 33%;"></div>
+        </div>
+
+        <!-- Question Step 1 -->
+        <div class="quiz-step active" data-step="1">
+          <span class="step-indicator">คำถามที่ 1 จาก 3</span>
+          <h3>วุฒิการศึกษาปัจจุบันของคุณคือระดับใด?</h3>
+          <div class="quiz-options-wrapper">
+            <button class="quiz-btn" data-key="edu" data-val="m3"><i class="fas fa-school"></i> กำลังจะจบ / จบ ม.3</button>
+            <button class="quiz-btn" data-key="edu" data-val="m6"><i class="fas fa-user-graduate"></i> กำลังจะจบ / จบ ม.6</button>
+            <button class="quiz-btn" data-key="edu" data-val="pvc"><i class="fas fa-tools"></i> จบ ปวช. (อิเล็กทรอนิกส์/ช่าง)</button>
+            <button class="quiz-btn" data-key="edu" data-val="pvs"><i class="fas fa-award"></i> จบ ปวส. (อิเล็กทรอนิกส์/เทคโนโลยี)</button>
+          </div>
+        </div>
+
+        <!-- Question Step 2 -->
+        <div class="quiz-step" data-step="2">
+          <span class="step-indicator">คำถามที่ 2 จาก 3</span>
+          <h3>ความสนใจหรือสไตล์งานที่คุณชื่นชอบมากที่สุดคืออะไร?</h3>
+          <div class="quiz-options-wrapper">
+            <button class="quiz-btn" data-key="interest" data-val="robot"><i class="fas fa-robot"></i> ชอบประดิษฐ์หุ่นยนต์ และระบบแขนกลอัตโนมัติ</button>
+            <button class="quiz-btn" data-key="interest" data-val="iot"><i class="fas fa-wifi"></i> ชอบต่ออุปกรณ์ IoT, Smart Home, สั่งงานผ่านแอป</button>
+            <button class="quiz-btn" data-key="interest" data-val="circuit"><i class="fas fa-microchip"></i> ชอบออกแบบแผงวงจร PCB และเขียนโปรแกรมชิป</button>
+            <button class="quiz-btn" data-key="interest" data-val="service"><i class="fas fa-wrench"></i> ชอบตรวจซ่อม ซ่อมแซมเครื่องมือวัดและอุปกรณ์อิเล็กทรอนิกส์</button>
+          </div>
+        </div>
+
+        <!-- Question Step 3 -->
+        <div class="quiz-step" data-step="3">
+          <span class="step-indicator">คำถามที่ 3 จาก 3</span>
+          <h3>เป้าหมายอาชีพในอนาคตของคุณคืออะไร?</h3>
+          <div class="quiz-options-wrapper">
+            <button class="quiz-btn" data-key="goal" data-val="job"><i class="fas fa-briefcase"></i> อยากมีทักษะพร้อมทำงานในโรงงานอุตสาหกรรมทันที</button>
+            <button class="quiz-btn" data-key="goal" data-val="engineer"><i class="fas fa-user-cog"></i> อยากก้าวเป็นวิศวกรระบบอัตโนมัติ / ผู้จัดการฝ่ายเทคนิค</button>
+            <button class="quiz-btn" data-key="goal" data-val="business"><i class="fas fa-store"></i> อยากเปิดร้านซ่อม / บริษัทพัฒนานวัตกรรม IoT ของตัวเอง</button>
+          </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="quiz-result-box" id="quizResultBox" style="display: none;">
+          <div class="result-badge-icon"><i class="fas fa-magic"></i></div>
+          <h3 id="resultTitleText">หลักสูตรที่เหมาะสม: ปวส. สาขาวิชาเทคโนโลยีอิเล็กทรอนิกส์</h3>
+          <p id="resultDescText">คุณเหมาะกับระดับ ปวส. ที่เน้นการปฏิบัติงานกับเทคโนโลยีสมองกลฝังตัว PLC และ IoT เพื่อก้าวสู่อุตสาหกรรมยุค 4.0</p>
+          <div class="result-buttons">
+            <a href="#contact" class="btn-primary-gold"><i class="fas fa-file-signature"></i> สมัครเรียนหลักสูตรนี้</a>
+            <button class="btn-outline-gold" id="restartQuizBtn"><i class="fas fa-redo"></i> ทำแบบทดสอบอีกครั้ง</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Innovation Projects Gallery -->
+  <section class="section-padding" id="projects">
+    <div class="container">
+      <div class="section-title-block">
+        <span class="section-badge"><i class="fas fa-trophy"></i> STUDENT INNOVATIONS</span>
+        <h2>ผลงาน & นวัตกรรมเด่น <span class="gold-gradient-text">รางวัลระดับชาติ</span></h2>
+        <p>ตัวอย่างโครงงานและสิ่งประดิษฐ์คนรุ่นใหม่ที่คว้ารางวัลชนะเลิศการแข่งขันระดับประเทศ</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-tab-bar">
+        <button class="filter-btn active" data-filter="all">ทั้งหมด (All Projects)</button>
+        <button class="filter-btn" data-filter="robotics">หุ่นยนต์ & AI</button>
+        <button class="filter-btn" data-filter="iot">IoT & Smart Farm</button>
+        <button class="filter-btn" data-filter="pcb">วงจร PCB & Lab</button>
+      </div>
+
+      <div class="projects-grid-container">
+        <!-- Project 1 -->
+        <div class="project-card-item" data-category="robotics">
+          <div class="project-thumb">
+            <img src="assets/robotics_ai_project.jpg" alt="Autonomous Rescue Robot AI" class="thumb-img">
+            <span class="category-tag"><i class="fas fa-robot"></i> Robotics & AI</span>
+          </div>
+          <div class="project-details">
+            <h3>หุ่นยนต์กู้ภัยอัตโนมัติ AI Vision & Thermal Sensors</h3>
+            <p>ควบคุมผ่านคลื่นวิทยุความถี่สูง ร่วมกับระบบ AI ประมวลผลภาพ ตรวจจับพิกัดผู้ประประสบภัย และส่งแจ้งเตือนตำแหน่ง Real-time</p>
+            <div class="award-tag"><i class="fas fa-trophy gold-text"></i> รางวัลชนะเลิศระดับชาติ 2025</div>
+            <button class="btn-details-modal" data-proj-id="p1"><i class="fas fa-info-circle"></i> ดูรายละเอียดโครงงาน</button>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card-item" data-category="iot">
+          <div class="project-thumb">
+            <img src="assets/smart_farm_iot.jpg" alt="Smart Greenhouse IoT" class="thumb-img">
+            <span class="category-tag tag-green"><i class="fas fa-seedling"></i> Smart Farm IoT</span>
+          </div>
+          <div class="project-details">
+            <h3>ระบบควบคุมฟาร์มอัจฉริยะ ESP32 Cloud & Hydroponics</h3>
+            <p>วัดค่าปุ๋ย EC, ความชื้น, แสงแดด และอุณหภูมิ ควบคุมระบบให้น้ำอัตโนมัติพร้อมรายงานผลผ่าน LINE Notify เเละ Web Dashboard</p>
+            <div class="award-tag"><i class="fas fa-medal gold-text"></i> สิ่งประดิษฐ์คนรุ่นใหม่ระดับภาค</div>
+            <button class="btn-details-modal" data-proj-id="p2"><i class="fas fa-info-circle"></i> ดูรายละเอียดโครงงาน</button>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card-item" data-category="pcb">
+          <div class="project-thumb">
+            <img src="assets/smart_pcb_lab.jpg" alt="High Speed PCB SMD Circuit" class="thumb-img">
+            <span class="category-tag tag-purple"><i class="fas fa-microchip"></i> Hardware Design</span>
+          </div>
+          <div class="project-details">
+            <h3>ชุดบอร์ดไมโครคอนโทรลเลอร์เพื่อการเรียนรู้ SMD</h3>
+            <p>บอร์ดทดลองพัฒนาโดยนักศึกษาแผนกอิเล็กทรอนิกส์ รองรับการเขียนโปรแกรม FreeRTOS, ESP-IDF และ MicroPython</p>
+            <div class="award-tag"><i class="fas fa-star gold-text"></i> นวัตกรรมดีเด่นระดับวิทยาลัย</div>
+            <button class="btn-details-modal" data-proj-id="p3"><i class="fas fa-info-circle"></i> ดูรายละเอียดโครงงาน</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Admission Form -->
+  <section class="section-padding dark-section-bg" id="contact">
+    <div class="container">
+      <div class="section-title-block">
+        <span class="section-badge"><i class="fas fa-paper-plane"></i> JOIN OUR DEPARTMENT</span>
+        <h2>ติดต่อสอบถาม & <span class="gold-gradient-text">สมัครเรียน Online</span></h2>
+        <p>กรอกข้อมูลสมัครเรียนหรือสอบถามรายละเอียด คณะครูเเละเจ้าหน้าที่พร้อมติดต่อกลับทันที</p>
+      </div>
+
+      <div class="contact-grid-layout">
+        <!-- Info Card -->
+        <div class="contact-info-panel">
+          <h3><i class="fas fa-building gold-text"></i> แผนกวิชาอิเล็กทรอนิกส์</h3>
+          <p class="sub-info">วิทยาลัยเทคนิคกำแพงเพชร (สถาบันการอาชีวศึกษาภาคเหนือ 3)</p>
+
+          <div class="info-list-group">
+            <div class="info-item">
+              <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="info-text">
+                <strong>สถานที่ตั้ง</strong>
+                <p>เลขที่ 198 ถนนพหลโยธิน ต.ในเมือง อ.เมือง จ.กำแพงเพชร 62000</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="info-text">
+                <strong>เบอร์โทรศัพท์ติดต่อ</strong>
+                <p>055-711-042 (งานประชาสัมพันธ์/งานทะเบียน)</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon"><i class="fas fa-envelope"></i></div>
+              <div class="info-text">
+                <strong>อีเมล (Email)</strong>
+                <p>electronics@kptc.ac.th</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon"><i class="fab fa-facebook-messenger"></i></div>
+              <div class="info-text">
+                <strong>Facebook Fanpage</strong>
+                <p>แผนกวิชาอิเล็กทรอนิกส์ วิทยาลัยเทคนิคกำแพงเพชร</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <form class="contact-form-panel" id="contactForm">
+          <h3><i class="fas fa-edit gold-text"></i> ฟอร์มลงชื่อสมัครเรียน / สอบถามข้อมูล</h3>
+
+          <div class="form-row-2">
+            <div class="field-box">
+              <label for="fullname">ชื่อ - นามสกุล *</label>
+              <input type="text" id="fullname" placeholder="นาย/นางสาว สมชาย ใจดี" required>
+            </div>
+            <div class="field-box">
+              <label for="email">อีเมล (Email)</label>
+              <input type="email" id="email" placeholder="example@email.com">
+            </div>
+            <div class="field-box">
+              <label for="phone">เบอร์โทรศัพท์ / LINE ID *</label>
+              <input type="text" id="phone" placeholder="08X-XXX-XXXX" required>
+            </div>
+          </div>
+
+          <div class="field-box">
+            <label for="level">ระดับชั้นที่ต้องการสมัครเรียน *</label>
+            <select id="level" class="form-select-gold">
+              <option value="voc">ระดับ ปวช. (รับผู้จบ ม.3)</option>
+              <option value="hvoc">ระดับ ปวส. (รับผู้จบ ปวช./ม.6)</option>
+              <option value="bachelor">ระดับ ปริญญาตรี (รับผู้จบ ปวส.)</option>
+              <option value="general">สอบถามรายละเอียดทั่วไป</option>
+            </select>
+          </div>
+
+          <div class="field-box">
+            <label for="message">ข้อความ / คำถามเพิ่มเติม</label>
+            <textarea id="message" rows="4" placeholder="ระบุคำถามหรือข้อมูลเพิ่มเติมที่ต้องการทราบ..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary-gold btn-full">
+            <i class="fas fa-paper-plane"></i> ส่งข้อมูลสมัครเรียนทันที
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-brand-info">
+        <div class="footer-logo-title">
+          <i class="fas fa-microchip gold-text"></i> KPTC ELECTRONICS 2026
+        </div>
+        <p>ศูนย์กลางการศึกษาด้านเทคโนโลยีอิเล็กทรอนิกส์ สมองกลฝังตัว หุ่นยนต์ และระบบควบคุมอัตโนมัติ</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>ลิงก์ด่วน (Quick Links)</h4>
+        <ul>
+          <li><a href="#hero">หน้าแรก</a></li>
+          <li><a href="#highlights">จุดเด่นแผนก</a></li>
+          <li><a href="#simulator">แล็บจำลอง Oscilloscope</a></li>
+          <li><a href="#curriculum">หลักสูตรการศึกษา</a></li>
+          <li><a href="#projects">ผลงานนวัตกรรม</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-copyright">
+        <p>© 2026 แผนกวิชาอิเล็กทรอนิกส์ วิทยาลัยเทคนิคกำแพงเพชร (Kamphaeng Phet Technical College)</p>
+        <p class="text-xs text-muted">Powered by Three.js WebGL & Cyber Engine Interactive UI</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLI Terminal Modal -->
+  <div class="terminal-overlay-modal" id="terminalModal">
+    <div class="terminal-window">
+      <div class="terminal-header-bar">
+        <div class="window-controls">
+          <span class="win-btn btn-close" id="closeTerminalBtn"></span>
+          <span class="win-btn btn-min"></span>
+          <span class="win-btn btn-max"></span>
+        </div>
+        <div class="win-title"><i class="fas fa-terminal"></i> KPTC-CYBER-ELECTRONICS-CLI ~ v2.6.0</div>
+      </div>
+      <div class="terminal-log-output" id="terminalBody">
+        <div class="log-line welcome"><i class="fas fa-check-circle text-success"></i> Connected to KPTC Electronics Mainframe Shell [2026]</div>
+        <div class="log-line info">พิมพ์ <span class="gold-text">help</span> เพื่อดูคำสั่งทั้งหมด เช่น courses, projects, status, theme, clear, exit</div>
+      </div>
+      <div class="terminal-input-bar">
+        <span class="cli-prompt">kptc-elec@system:~$</span>
+        <input type="text" id="terminalInput" class="cli-input" placeholder="type a command..." autofocus>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div class="project-overlay-modal" id="projectModal">
+    <div class="modal-card-box">
+      <button class="modal-close-btn" id="closeProjectModal"><i class="fas fa-times"></i></button>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript App File -->
+  <script src="app.js"></script>
+
+  <!-- Auth Button Toggle Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginBtn = document.getElementById('frontendLoginBtn');
+      const logoutBtn = document.getElementById('frontendLogoutBtn');
+      
+      function updateAuthButtons() {
+        const isLoggedIn = document.cookie.split('; ').find(row => row.startsWith('is_logged_in='));
+        if (isLoggedIn) {
+          if (loginBtn) loginBtn.style.display = 'none';
+          if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+        } else {
+          if (loginBtn) loginBtn.style.display = 'inline-flex';
+          if (logoutBtn) logoutBtn.style.display = 'none';
+        }
+      }
+      
+      updateAuthButtons();
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async function(e) {
+          e.preventDefault(); // Prevent redirect
+          const originalHTML = logoutBtn.innerHTML;
+          logoutBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>...';
+          
+          try {
+            await fetch('http://localhost:8081/logout.php?ajax=1');
+            // Remove cookie from frontend manually for immediate UI update
+            document.cookie = 'is_logged_in=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+            logoutBtn.innerHTML = originalHTML;
+            updateAuthButtons();
+          } catch (err) {
+            console.error('Logout failed:', err);
+            logoutBtn.innerHTML = originalHTML;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
